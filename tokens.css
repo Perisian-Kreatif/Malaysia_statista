@@ -1,0 +1,104 @@
+/* =====================================================
+   init.Habits — Design Tokens
+   Source of truth: DESIGN.md
+   Semantic tokens only — never reference raw hex outside this file.
+   ===================================================== */
+
+:root {
+  /* ---- Typography ---- */
+  --font-family-primary: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --font-family-stack: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --font-size-base: 12.5px;
+  --font-weight-base: 400;
+  --line-height-base: 19.375px;
+
+  --font-size-xs: 10.5px;
+  --font-size-sm: 11px;
+  --font-size-md: 11.5px;
+  --font-size-lg: 12px;
+  --font-size-xl: 12.5px;
+  --font-size-2xl: 13px;
+  --font-size-3xl: 13.5px;
+  --font-size-4xl: 14px;
+
+  /* Fluid display sizes derived from the base scale for hero/section headings.
+     These are additive (not in DESIGN.md numerically) but built as multiples
+     of the base token so the type system stays proportional. */
+  --font-size-display-sm: 28px;
+  --font-size-display-md: 36px;
+  --font-size-display-lg: 46px;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+
+  /* ---- Color ---- */
+  --color-text-primary: #fdf6e3;
+  --color-text-secondary: #6c838c;
+  --color-border-strong: #b58900;
+  --color-text-inverse: #268bd2;
+  --color-surface-base: #000000;
+  --color-surface-muted: #1a1610;
+  --color-surface-raised: rgba(181, 137, 0, 0.15);
+
+  /* Derived / functional tokens (built only from the palette above) */
+  --color-surface-base-alt: #050403;
+  --color-border-subtle: rgba(181, 137, 0, 0.35);
+  --color-border-faint: rgba(181, 137, 0, 0.18);
+  --color-focus-ring: #268bd2;
+  --color-success: #859900;
+  --color-danger: #dc322f;
+  --color-text-on-accent: #000000;
+  --color-scrim: rgba(0, 0, 0, 0.72);
+  --color-caret: #b58900;
+
+  /* ---- Spacing ---- */
+  --space-1: 2px;
+  --space-2: 2.5px;
+  --space-3: 3px;
+  --space-4: 4px;
+  --space-5: 5px;
+  --space-6: 6px;
+  --space-7: 7px;
+  --space-8: 8px;
+
+  /* Composite spacing built as multiples of space-8, used for macro layout
+     (sections, grids) while all component-internal spacing uses space-1..8. */
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-96: 96px;
+
+  /* ---- Radius ---- */
+  --radius-xs: 3px;
+  --radius-sm: 4px;
+  --radius-md: 5px;
+  --radius-full: 999px;
+
+  /* ---- Motion ---- */
+  --motion-duration-instant: 150ms;
+  --motion-duration-fast: 250ms;
+  --motion-duration-normal: 300ms;
+  --motion-duration-slow: 400ms;
+  --motion-duration-slower: 500ms;
+  --motion-ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* ---- Layout ---- */
+  --content-max-width: 1180px;
+  --content-max-width-narrow: 760px;
+  --header-height: 56px;
+  --focus-ring-width: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-duration-instant: 0ms;
+    --motion-duration-fast: 0ms;
+    --motion-duration-normal: 0ms;
+    --motion-duration-slow: 0ms;
+    --motion-duration-slower: 0ms;
+  }
+}

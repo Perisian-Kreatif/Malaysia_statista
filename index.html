@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>init.Habits — Habit Tracker That Looks Like a Terminal</title>
+<meta name="description" content="A habit tracker built for people who live in the shell. Track streaks with commands, not taps.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23000%22/><text x=%2250%22 y=%2268%22 font-size=%2260%22 fill=%22%23b58900%22 text-anchor=%22middle%22 font-family=%22monospace%22>_</text></svg>">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ================= HEADER ================= -->
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="init.Habits home">
+      <span class="brand-glyph" aria-hidden="true">&gt;_</span>
+      <span class="brand-text">init<span class="dot">.</span>Habits</span>
+    </a>
+
+    <nav class="main-nav" aria-label="Primary">
+      <ul>
+        <li><a href="#features">features</a></li>
+        <li><a href="#how">how-it-works</a></li>
+        <li><a href="#try">try-it</a></li>
+        <li><a href="#pricing">pricing</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="btn btn-ghost" href="#try">$ try --demo</a>
+      <a class="btn btn-primary" href="#pricing">install now</a>
+    </div>
+
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileNav" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile" hidden>
+    <a href="#features">features</a>
+    <a href="#how">how-it-works</a>
+    <a href="#try">try-it</a>
+    <a href="#pricing">pricing</a>
+    <a class="btn btn-primary" href="#pricing">install now</a>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="prompt">$</span> whoami</p>
+        <h1>
+          Habit tracking<br>
+          for people who<br>
+          <span class="accent">live in the shell.</span>
+        </h1>
+        <p class="hero-sub">
+          No streak emojis. No gradients. No push-notification guilt trips.
+          Just a fast, keyboard-first habit tracker styled like the terminal
+          you already spend your day in.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg" href="#try">run --get-started</a>
+          <a class="btn btn-ghost btn-lg" href="#features">man init.habits</a>
+        </div>
+        <p class="hero-meta">free tier &middot; no credit card &middot; works offline</p>
+      </div>
+
+      <div class="hero-terminal" aria-hidden="true">
+        <div class="term-window" id="heroTerm">
+          <div class="term-titlebar">
+            <span class="term-dot dot-red"></span>
+            <span class="term-dot dot-yellow"></span>
+            <span class="term-dot dot-green"></span>
+            <span class="term-title">habits — zsh — 80x24</span>
+          </div>
+          <div class="term-body" id="heroTermBody"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LOGOS / TRUST ================= -->
+  <section class="trust">
+    <div class="wrap">
+      <p class="trust-label">// used by engineers at</p>
+      <ul class="trust-list">
+        <li>vercel-adjacent-co</li>
+        <li>stack-overflow-refugees</li>
+        <li>self-hosted-everything</li>
+        <li>dotfiles-obsessed</li>
+        <li>tmux-purists</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= FEATURES ================= -->
+  <section class="features" id="features">
+    <div class="wrap">
+      <p class="section-eyebrow"><span class="prompt">$</span> ls features/</p>
+      <h2 class="section-title">Built like a tool, not a toy.</h2>
+      <p class="section-sub">Six commands. Zero friction. Everything a daily habit tracker needs and nothing it doesn't.</p>
+
+      <div class="feature-grid" id="featureGrid"></div>
+    </div>
+  </section>
+
+  <!-- ================= HOW IT WORKS ================= -->
+  <section class="how" id="how">
+    <div class="wrap">
+      <p class="section-eyebrow"><span class="prompt">$</span> cat how-it-works.md</p>
+      <h2 class="section-title">Three commands. That's the whole app.</h2>
+
+      <ol class="how-steps">
+        <li class="how-step">
+          <p class="how-cmd">$ init habit "read 20 pages"</p>
+          <h3>Create a habit</h3>
+          <p>Name it once. No categories to configure, no onboarding wizard to click through.</p>
+        </li>
+        <li class="how-step">
+          <p class="how-cmd">$ done "read 20 pages"</p>
+          <h3>Log it in one line</h3>
+          <p>Mark today done from the terminal widget, the keyboard, or a single tap on mobile.</p>
+        </li>
+        <li class="how-step">
+          <p class="how-cmd">$ streak "read 20 pages"</p>
+          <h3>See the streak</h3>
+          <p>A plain count of consecutive days. No badges, no leaderboard, no noise.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================= TRY IT (functional habit tracker) ================= -->
+  <section class="try" id="try">
+    <div class="wrap try-inner">
+      <div class="try-copy">
+        <p class="section-eyebrow"><span class="prompt">$</span> ./demo.sh</p>
+        <h2 class="section-title">This terminal is real. Try it.</h2>
+        <p class="section-sub">
+          This is a fully working demo, not a screenshot. Data is stored only in this browser
+          (<code>localStorage</code>), so it's yours and it's private. Type <code>help</code> to see every command.
+        </p>
+        <ul class="try-commands" id="tryCommandsList"></ul>
+      </div>
+
+      <div class="try-terminal">
+        <div class="term-window" id="appTerm">
+          <div class="term-titlebar">
+            <span class="term-dot dot-red"></span>
+            <span class="term-dot dot-yellow"></span>
+            <span class="term-dot dot-green"></span>
+            <span class="term-title">init.habits — live demo</span>
+          </div>
+          <div class="term-body term-body-scroll" id="appTermOutput" role="log" aria-live="polite" aria-label="Terminal output"></div>
+          <form class="term-input-row" id="appTermForm">
+            <label class="visually-hidden" for="appTermInput">Terminal command input</label>
+            <span class="term-prompt-glyph" aria-hidden="true">$</span>
+            <input
+              type="text"
+              id="appTermInput"
+              class="term-input"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              placeholder="type 'help' and press enter"
+              aria-describedby="termInputHelp">
+          </form>
+          <p id="termInputHelp" class="visually-hidden">Type a command such as help, add, done, list, streak, or clear, then press Enter.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PRICING ================= -->
+  <section class="pricing" id="pricing">
+    <div class="wrap">
+      <p class="section-eyebrow"><span class="prompt">$</span> cat pricing.yml</p>
+      <h2 class="section-title">Pick a plan, not a plan committee.</h2>
+      <p class="section-sub">Every plan includes the full terminal UI, keyboard shortcuts, and CSV export.</p>
+
+      <div class="pricing-grid" id="pricingGrid"></div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="faq" id="faq">
+    <div class="wrap wrap-narrow">
+      <p class="section-eyebrow"><span class="prompt">$</span> man faq</p>
+      <h2 class="section-title">Frequently asked</h2>
+      <div class="faq-list" id="faqList"></div>
+    </div>
+  </section>
+
+  <!-- ================= FINAL CTA ================= -->
+  <section class="final-cta">
+    <div class="wrap final-cta-inner">
+      <p class="final-cta-prompt"><span class="prompt">$</span> init habits --start-now<span class="caret" aria-hidden="true">_</span></p>
+      <h2>Your habits deserve a changelog.</h2>
+      <a class="btn btn-primary btn-lg" href="#try">run --get-started</a>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <span class="brand-glyph" aria-hidden="true">&gt;_</span>
+      <span class="brand-text">init<span class="dot">.</span>Habits</span>
+      <p class="footer-tag">Habit tracking for people who live in the shell.</p>
+    </div>
+
+    <nav class="footer-nav" aria-label="Footer">
+      <div class="footer-col">
+        <h4>product</h4>
+        <a href="#features">features</a>
+        <a href="#how">how-it-works</a>
+        <a href="#pricing">pricing</a>
+        <a href="#try">live demo</a>
+      </div>
+      <div class="footer-col">
+        <h4>resources</h4>
+        <a href="#faq">faq</a>
+        <a href="#top">docs (soon)</a>
+        <a href="#top">changelog</a>
+        <a href="#top">status</a>
+      </div>
+      <div class="footer-col">
+        <h4>company</h4>
+        <a href="#top">about</a>
+        <a href="#top">contact</a>
+        <a href="#top">privacy</a>
+        <a href="#top">terms</a>
+      </div>
+    </nav>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>&copy; <span id="year"></span> init.Habits. All commands reserved.</p>
+    <p class="footer-exit">exit code 0</p>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/render.js"></script>
+<script src="js/terminalEngine.js"></script>
+<script src="js/heroTyper.js"></script>
+<script src="js/habitStore.js"></script>
+<script src="js/habitCommands.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
